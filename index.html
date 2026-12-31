@@ -24,8 +24,7 @@ body{background:#fff;color:#fff;font:500 18px/1.35 Agrandir,Arial,sans-serif;ove
 #flood{position:fixed;inset:0;background:#2a73b8;clip-path:circle(0 at 50% 50%)}
 #name{margin:0;font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:600;line-height:.94;letter-spacing:-.035em;white-space:nowrap;color:#ffd05a}
 #name>span{position:fixed}
-#name i{position:relative;display:inline-block;font-style:normal;transform-origin:50% 90%}
-#name i::before{content:attr(data-c);position:absolute;left:0;top:0;z-index:-1;color:#b93a22;-webkit-text-stroke:.06em #b93a22;stroke-linejoin:round}
+#name i{display:inline-block;font-style:normal;transform-origin:50% 90%}
 #a{left:max(20px,2.4vw);top:max(14px,1.6vw)}
 #b{right:max(20px,2.8vw);bottom:max(16px,2vw);z-index:1;pointer-events:none}
 [inert] #b{z-index:auto}
@@ -391,7 +390,7 @@ const KEPT=[['drv',.6,.88,.2,1.2,-.3],['bat',.93,.2,.9,.95,-.35]];
 const cv=$('c');cx=cv.getContext('2d');const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lerp=(a,b,q)=>a+(b-a)*q,out=x=>x<0?0:x>1?1:1-Math.pow(1-x,3),pop=x=>x<=0?0:x>=1?1:1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2),REST=[.42,-.46,-.2],INBOX=[.1,-.3,.04];
 const A={bench:spr(0,0,W,H,2,bench)};for(const k in PART)A[k]=spr(-150,-80,310,170,2,PART[k]);
-const chars=['a','b'].flatMap(i=>{const e=$(i),t=e.textContent;e.textContent='';return[...t].map(c=>{const s=document.createElement('i');s.textContent=s.dataset.c=c;e.append(s);return s})});
+const chars=['a','b'].flatMap(i=>{const e=$(i),t=e.textContent;e.textContent='';return[...t].map(c=>{const s=document.createElement('i');s.textContent=c;e.append(s);return s})});
 // blank white, a small box falls, bounces, then the view zooms in; POP is when the rest arrives
 const T0=300,HIT=1150,HOP=280,HOP2=160,ZOOM=1480,POP=2150,END=3450,FAR=.2;
 let T=calm?END:0,t=0,open=false,V,hero,view,glide=0,from=null,axis=[0,1,0],when=0;
